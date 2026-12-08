@@ -47,29 +47,36 @@ def mask_tif(mask, profile, path):
         dst.write(mask.astype("uint8"), 1)
 
 
-def cap_xml(event_name, area_name, bbox, headline, description):
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+def cap_xml(event_name, area_name, bbox, headline, description, severity="Severe", certainty="Observed",
+            urgency="Expected", identifier=None, sent=None, web=None, point=None):
+    """A CAP 1.2 alert. status = env FLOODWATCH_CAP_STATUS (default "Exercise": the system is still
+    being validated; set "Actual" only when a warning authority has agreed to use it)."""
+    import os
+    status = os.getenv("FLOODWATCH_CAP_STATUS", "Exercise")
+    now = sent or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
     lon1, lat1, lon2, lat2 = bbox
     polygon = f"{lat1},{lon1} {lat1},{lon2} {lat2},{lon2} {lat2},{lon1} {lat1},{lon1}"
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>{uuid.uuid4()}</identifier>
+  <identifier>{escape(identifier or str(uuid.uuid4()))}</identifier>
   <sender>nepal-flood-detector</sender>
   <sent>{now}</sent>
-  <status>Exercise</status>
+  <status>{escape(status)}</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
   <info>
     <category>Geo</category>
     <event>{escape(event_name)}</event>
-    <urgency>Expected</urgency>
-    <severity>Severe</severity>
-    <certainty>Observed</certainty>
+    <urgency>{escape(urgency)}</urgency>
+    <severity>{escape(severity)}</severity>
+    <certainty>{escape(certainty)}</certainty>
     <headline>{escape(headline)}</headline>
-    <description>{escape(description)}</description>
+    <description>{escape(description)}</description>{f"""
+    <web>{escape(web)}</web>""" if web else ""}
     <area>
       <areaDesc>{escape(area_name)}</areaDesc>
-      <polygon>{polygon}</polygon>
+      <polygon>{polygon}</polygon>{f"""
+      <circle>{point[0]},{point[1]} 0.5</circle>""" if point else ""}
     </area>
   </info>
 </alert>

@@ -10,6 +10,11 @@ AFTER the flood (damage):
 Automatic (what the scheduled GitHub run does):
   python run.py watch [--days 60] [--areas lhende thame-lakes]
 
+Website, email, new valleys (used by the GitHub workflows):
+  python run.py site                      build the dashboard into public/
+  python run.py notify                    email ALERT_EMAILS about new items (SMTP_* settings)
+  python run.py add-area --body-file F    add a valley from a dashboard request
+
 Accuracy against an official map:
   python run.py validate --before ..\\edge-case-data\\before --after ..\\edge-case-data\\after --official validation\\emsr927_aoi03.geojson
 
@@ -352,6 +357,9 @@ def run_watch(days=60, only=None):
                       "area": area_id, "from": start, "to": today.isoformat()}
                 r = run_lake_event(cl, areas, ev, use_radar=True, use_nisar=job.get("nisar", True))
                 status["lakes_found"] = r.get("lakes_found")
+                status["lake_dir"] = ev["id"]
+                status["lakes"] = json.loads((OUT / ev["id"] / "lakes.json").read_text(encoding="utf-8")) \
+                    if (OUT / ev["id"] / "lakes.json").exists() else []
                 for a in r.get("all_alerts", []):
                     new_items.append({"area": area_id, "name": area["name"], "level": "ALERT", "kind": "lake", **a})
                 for w in r.get("watches", []):
@@ -362,6 +370,8 @@ def run_watch(days=60, only=None):
                 d = auto_damage(cl, area_id, area, today, job.get("damage_days", 45))
                 if d:
                     status["damage"] = {k: d[k] for k in ("before", "after", "area_km2", "hidden_pct")}
+                    status["damage"]["confirmed_on"] = d.get("confirmed_on")
+                    status["damage_dir"] = d["event"]
                     if d["alert_raised"]:
                         lon1, lat1, lon2, lat2 = area["bbox"]
                         new_items.append({"area": area_id, "name": area["name"], "level": "WATCH", "kind": "damage",
@@ -380,15 +390,29 @@ def run_watch(days=60, only=None):
     fresh = []
     for it in new_items:
         k = _key(it["area"], it["kind"], it)
+        it["key"] = k
         if k not in seen:
             seen[k] = today.isoformat()
             fresh.append(it)
+        it["first_reported"] = seen[k]
+    for it in new_items:          # drop pixel boxes; keep what people read
+        it.pop("rows", None)
+        it.pop("cols", None)
 
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(seen, indent=1, sort_keys=True), encoding="utf-8")
     RESULTS.mkdir(exist_ok=True)
-    summary = {"run_date": today.isoformat(), "window_days": days, "areas": checked, "new": fresh}
+    summary = {"run_date": today.isoformat(), "window_days": days, "areas": checked, "new": fresh,
+               "current": new_items}
     (RESULTS / "latest.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    hist_file = RESULTS / "history.json"
+    try:
+        history = json.loads(hist_file.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        history = []
+    history.append({"run_date": today.isoformat(), "areas_checked": len(checked),
+                    "errors": sum(1 for c in checked if not c.get("ok")), "new": fresh})
+    hist_file.write_text(json.dumps(history[-200:], indent=1), encoding="utf-8")
 
     lines = [f"# Flood watch run {today.isoformat()}", "",
              f"Checked {len(checked)} areas over the last {days} days.", ""]
@@ -449,6 +473,12 @@ def main():
     va.add_argument("--after", required=True)
     va.add_argument("--official", required=True, help="GeoJSON with observedEventA / areaOfInterestA / notAnalysedA")
     va.add_argument("--name", default="validation")
+    st = sub.add_parser("site", help="build the dashboard website into public/")
+    st.add_argument("--out", default="public")
+    nt = sub.add_parser("notify", help="email the alert list about new items in results/latest.json")
+    ad = sub.add_parser("add-area", help="add a watch area from a request text (dashboard / GitHub issue)")
+    ad.add_argument("--body-file", required=True)
+    ad.add_argument("--by", default=None)
     wt = sub.add_parser("watch", help="check every area in config/watch.json over the last N days")
     wt.add_argument("--days", type=int, default=60)
     wt.add_argument("--areas", nargs="*", help="only these area ids")
@@ -492,6 +522,28 @@ def main():
         if args.event:
             ev["event_date"] = args.event
         run_lake_event(client(), areas, ev, use_radar=not args.no_radar, use_nisar=not args.no_nisar)
+
+    elif args.cmd == "site":
+        import os
+        from floodwatch import site
+        d = site.build(ROOT, ROOT / args.out, site_url=os.getenv("SITE_URL"), repo=os.getenv("GITHUB_REPOSITORY"))
+        print(f"Dashboard built in {args.out}/: {len(d['areas'])} areas, {len(d['items'])} current items")
+
+    elif args.cmd == "notify":
+        import os
+        from floodwatch import notify
+        print("  " + notify.from_file(RESULTS / "latest.json", os.getenv("SITE_URL")))
+
+    elif args.cmd == "add-area":
+        from floodwatch import areas_admin
+        body = Path(args.body_file).read_text(encoding="utf-8")
+        try:
+            new_id, req = areas_admin.add(ROOT, body, args.by)
+        except areas_admin.BadRequest as e:
+            print(f"REJECTED: {e}")
+            sys.exit(2)
+        print(f"ADDED: '{new_id}' {req['name']} {req['bbox']} ({req['size_km'][0]} x {req['size_km'][1]} km), "
+              f"lakes={req['lakes']} damage={req['damage']}")
 
     elif args.cmd == "validate":
         from floodwatch import validate

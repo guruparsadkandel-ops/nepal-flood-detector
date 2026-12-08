@@ -10,6 +10,8 @@ Free Sentinel-2 satellite images, checked automatically, for two jobs:
 
 The tool downloads the images itself and picks the cloud-free dates.
 
+**Live map:** https://guruparsadkandel-ops.github.io/nepal-flood-detector/ (updated every 3 days).
+
 ## How it decides
 
 **Lake watch**
@@ -160,7 +162,41 @@ a GitHub issue when something new turns up, so you get an email from GitHub. To 
    (the same values as in your `.env`).
 2. **Actions** tab → "Flood watch" → **Run workflow** to test it once by hand.
 
-To watch another valley, add it to `config/areas.json` and `config/watch.json`.
+### Live map
+
+Each run also builds a website (`python run.py site`) and publishes it on GitHub Pages:
+a satellite map of the watched valleys coloured by level, every current alert and watch with its
+images, a CAP 1.2 file per item (`cap/*.xml`, the format warning systems read) and an Atom feed
+(`feed.xml`) that any feed reader or agency system can subscribe to.
+
+To switch it on once: **Settings → Pages → Source: GitHub Actions**.
+
+### Email alerts
+
+When a run finds something new, `python run.py notify` emails everyone on the list (as Bcc).
+Add these repository secrets to switch it on:
+
+| Secret | Example |
+|---|---|
+| `ALERT_EMAILS` | `you@example.com, dhm-officer@example.org` (comma-separated) |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `465` (SSL) or `587` (STARTTLS) |
+| `SMTP_USER` | the sending address |
+| `SMTP_PASSWORD` | for Gmail: an *app password* (Google account → Security → App passwords) |
+
+Without them the run just skips email. GitHub issues still open for anything new.
+
+### Adding a valley
+
+On the live map, press **Add a valley**, click two opposite corners (each side 1–25 km), name it,
+and press **Send request on GitHub**. That opens a pre-filled issue with the label `add-area`.
+`.github/workflows/add-area.yml` checks the request (inside Nepal, sensible size, clean name),
+adds the valley to `config/areas.json` and `config/watch.json`, closes the issue and starts a run.
+
+Only people with write access to the repo can set labels, so a request from anyone else waits
+until you add the `add-area` label yourself: that is your approval step.
+
+You can still add a valley by hand in `config/areas.json` and `config/watch.json`.
 
 ## Areas and events
 

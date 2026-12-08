@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Flood Watch</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f6,#0f1417);--panel:light-dark(#fff,#151d21);--ink:light-dark(#152027,#e7ecee);--quiet:light-dark(#56656d,#9aa9b0);--rule:light-dark(#d9e0e2,#28343a);--rock:#1e2d36;--alert:#d23b30;--watch:#e0901e;--ok:#2f8f8f;--err:#7c6c85}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Source Sans 3",system-ui,sans-serif;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:110%;margin:0;line-height:1.1}
+a{color:var(--ok)}
+header{background:var(--rock);color:#eef3f4;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+header h1{font-size:20px;font-weight:800}
+header .meta{color:#a9b8bd;font-size:14px}
+header nav{margin-left:auto;display:flex;gap:14px;font-size:14px}
+header nav a{color:#9fd7d4}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:0}
+#map{min-height:420px}
+aside{background:var(--panel);border-left:1px solid var(--rule);overflow:auto;padding:16px}
+.pill{display:inline-block;font:700 12px/1 Archivo,sans-serif;padding:4px 7px;border-radius:4px;color:#fff;vertical-align:1px}
+.ALERT{background:var(--alert)}.WATCH{background:var(--watch);color:#1d1205}.OK{background:var(--ok)}.ERROR{background:var(--err)}
+.count{display:flex;gap:10px;margin:4px 0 14px}
+.count div{flex:1;border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.count b{display:block;font:800 24px/1 Archivo,sans-serif}
+.count span{font-size:13px;color:var(--quiet)}
+h2{font-size:17px;margin:18px 0 8px}
+.item,.area{border:1px solid var(--rule);border-radius:8px;padding:9px 11px;margin-bottom:8px;cursor:pointer;background:transparent;width:100%;text-align:left;color:inherit;font:inherit}
+.item:hover,.area:hover,.item:focus-visible,.area:focus-visible{border-color:var(--ok);outline:none}
+.item .t{font-weight:600}
+.small{font-size:13px;color:var(--quiet)}
+.empty{color:var(--quiet);font-style:italic}
+#detail img{width:100%;border-radius:6px;margin:6px 0 2px;background:#000}
+#detail table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+#detail td{border-bottom:1px solid var(--rule);padding:5px 4px;vertical-align:top}
+#detail td:last-child{text-align:right;white-space:nowrap}
+button.btn{font:600 14px "Source Sans 3",sans-serif;border:0;border-radius:6px;padding:10px 14px;min-height:40px;cursor:pointer;background:var(--rock);color:#fff}
+button.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+#addbox{border:2px dashed var(--watch);border-radius:10px;padding:12px;margin:10px 0}
+#addbox label{display:block;margin:8px 0 4px;font-weight:600}
+#addbox input[type=text]{width:100%;font:16px "Source Sans 3",sans-serif;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.legend{background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.7;box-shadow:0 1px 4px #0003}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+footer{font-size:13px;color:var(--quiet);padding:14px 0 4px;border-top:1px solid var(--rule);margin-top:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:55vh auto}aside{border-left:0;border-top:1px solid var(--rule)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nepal Flood Watch</h1>
+  <span class="meta" id="meta">Loading the latest run…</span>
+  <nav><a href="feed.xml">CAP alert feed</a><a id="repolink" href="#">Code and history</a></nav>
+</header>
+<main>
+  <div id="map" role="region" aria-label="Map of watch areas"></div>
+  <aside>
+    <div class="count">
+      <div><b id="nA">–</b><span>alerts</span></div>
+      <div><b id="nW">–</b><span>watches</span></div>
+      <div><b id="nAr">–</b><span>valleys watched</span></div>
+    </div>
+    <div id="detail"></div>
+    <h2>Watches and alerts</h2>
+    <div id="items"></div>
+    <h2>Valleys watched</h2>
+    <div id="areas"></div>
+    <button class="btn" id="addbtn" type="button">Add a valley</button>
+    <div id="addbox" hidden>
+      <div id="addstep">Click two opposite corners of the valley on the map.</div>
+      <div id="addform" hidden>
+        <label for="aname">Name</label>
+        <input type="text" id="aname" placeholder="e.g. Tsho Rolpa (Rolwaling)" maxlength="80">
+        <label><input type="checkbox" id="alakes" checked> Watch lakes and new water (radar + optical)</label>
+        <label><input type="checkbox" id="adamage"> Watch for flood or debris damage</label>
+        <p class="small" id="asize"></p>
+        <p><button class="btn" id="asend" type="button">Send request on GitHub</button> <button class="btn alt" id="acancel" type="button">Cancel</button></p>
+        <p class="small">Opens a pre-filled request on GitHub. Only the project's owner and collaborators can add valleys; a request from anyone else is reviewed first. It is watched from the next automatic run.</p>
+      </div>
+    </div>
+    <footer>
+      <p><b>WATCH</b>: something changed once, for example new dark water on one radar pass. Look at it. <b>ALERT</b>: confirmed on a later day, or a lake grew 25% and 0.5 ha. Checked every 3 days with free Sentinel-1, Sentinel-2 and NISAR satellite data.</p>
+      <p>Not an official warning service. It cannot see sudden collapses, and lakes under about 5 ha are hard to judge in the monsoon. <span id="runs"></span></p>
+    </footer>
+  </aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const colour = {ALERT: "#d23b30", WATCH: "#e0901e", OK: "#2f8f8f", ERROR: "#7c6c85"};
+  const map = L.map("map", {zoomControl: true}).setView([28.1, 85.6], 8);
+  const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, attribution: "© OpenStreetMap contributors"});
+  const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom: 18, attribution: "Imagery © Esri"});
+  sat.addTo(map);
+  L.control.layers({"Satellite": sat, "Map": streets}).addTo(map);
+  const legend = L.control({position: "bottomleft"});
+  legend.onAdd = () => { const d = el("div", "legend"); for (const k of ["ALERT", "WATCH", "OK"]) { const r = el("div"); const i = el("i"); i.style.background = colour[k]; r.append(i, k === "OK" ? "nothing new" : k.toLowerCase()); d.append(r); } return d; };
+  legend.addTo(map);
+
+  let data = null; const rects = {};
+  const kmOf = b => { const lat = (b[1] + b[3]) / 2 * Math.PI / 180; return [(b[2] - b[0]) * 111.32 * Math.cos(lat), (b[3] - b[1]) * 110.57]; };
+
+  function showArea(a, zoom) {
+    const box = $("detail"); box.replaceChildren();
+    const h = el("h2"); h.append(el("span", "pill " + a.level, a.level === "OK" ? "OK" : a.level), " ", a.name); box.append(h);
+    if (a.error) box.append(el("p", "small", "Last run failed for this valley: " + a.error));
+    const t = el("table");
+    const row = (k, v) => { const r = el("tr"); r.append(el("td", null, k), el("td", null, v)); t.append(r); };
+    const [w, hgt] = kmOf(a.bbox); row("Box", `${w.toFixed(1)} × ${hgt.toFixed(1)} km`);
+    if (a.checks.lakes) row("Lakes found", a.lakes_found == null ? "–" : String(a.lakes_found));
+    if (a.damage) row("Damage check", `${a.damage.before} → ${(a.damage.confirmed_on || [a.damage.after]).join(" + ")}: ${a.damage.area_km2} km²`);
+    box.append(t);
+    const cap = {lake_map: "Lakes found (outlined)", lake_chart: "Water area over time", lake_preview: "Close-up of the first watch or alert", damage_preview: "Damage check: before | after | changed (red)"};
+    for (const [k, label] of Object.entries(cap)) {
+      if (!a.images[k]) continue;
+      const im = el("img"); im.src = a.images[k]; im.alt = label + ", " + a.name; im.loading = "lazy";
+      box.append(im, el("div", "small", label));
+    }
+    if (!Object.keys(a.images).length) box.append(el("p", "small", a.checked ? "No images from the last run." : "Not checked yet: it will be on the next automatic run."));
+    if (zoom) map.fitBounds([[a.bbox[1], a.bbox[0]], [a.bbox[3], a.bbox[2]]], {padding: [30, 30]});
+  }
+
+  function render() {
+    $("meta").textContent = data.run_date ? `Last run ${data.run_date}, looking back ${data.window_days} days` : "No run yet";
+    if (data.repo) $("repolink").href = "https://github.com/" + data.repo;
+    const alerts = data.items.filter(i => i.level === "ALERT"), watches = data.items.filter(i => i.level === "WATCH");
+    $("nA").textContent = alerts.length; $("nW").textContent = watches.length; $("nAr").textContent = data.areas.length;
+    const list = $("items"); list.replaceChildren();
+    if (!data.items.length) list.append(el("p", "empty", "Nothing in the last " + (data.window_days || 60) + " days."));
+    for (const it of data.items) {
+      const b = el("button", "item"); b.type = "button";
+      const t = el("div", "t"); t.append(el("span", "pill " + it.level, it.level), " ", it.name || it.area);
+      b.append(t, el("div", null, it.reason), el("div", "small", `Satellite date ${it.date} · first reported ${it.first_reported || "–"}`));
+      if (it.cap) { const a = el("a", "small", "CAP alert file"); a.href = it.cap; a.addEventListener("click", e => e.stopPropagation()); b.append(a); }
+      b.addEventListener("click", () => { if (it.lat != null) map.setView([it.lat, it.lon], 13); const a = data.areas.find(x => x.id === it.area); if (a) showArea(a, false); });
+      list.append(b);
+      if (it.lat != null) L.circleMarker([it.lat, it.lon], {radius: 8, color: "#fff", weight: 2, fillColor: colour[it.level], fillOpacity: 0.95}).addTo(map).bindTooltip(el("span", null, `${it.level} ${it.date}: ${it.reason}`));
+    }
+    const al = $("areas"); al.replaceChildren();
+    for (const a of data.areas) {
+      const b = el("button", "area"); b.type = "button";
+      const t = el("div", "t"); t.append(el("span", "pill " + a.level, a.level), " ", a.name);
+      const what = [a.checks.lakes && "lakes", a.checks.damage && "damage"].filter(Boolean).join(" + ");
+      b.append(t, el("div", "small", what));
+      b.addEventListener("click", () => showArea(a, true));
+      al.append(b);
+      const r = L.rectangle([[a.bbox[1], a.bbox[0]], [a.bbox[3], a.bbox[2]]], {color: colour[a.level], weight: 2, fillOpacity: 0.08});
+      r.addTo(map).bindTooltip(el("span", null, a.name)); r.on("click", () => showArea(a, false)); rects[a.id] = r;
+    }
+    if (data.areas.length) map.fitBounds(L.featureGroup(Object.values(rects)).getBounds(), {padding: [30, 30]});
+    $("runs").textContent = data.runs.length ? `Last ${data.runs.length} runs: ${data.runs.filter(r => r.errors).length} with errors.` : "";
+    const first = data.areas.find(a => a.level === "ALERT") || data.areas.find(a => a.level === "WATCH");
+    if (first) showArea(first, false);
+  }
+
+  // add a valley: two clicks on the map
+  let adding = false, corner = null, drawn = null, box = null;
+  $("addbtn").addEventListener("click", () => { adding = true; corner = null; box = null; $("addbox").hidden = false; $("addform").hidden = true; $("addstep").textContent = "Click two opposite corners of the valley on the map."; map.getContainer().style.cursor = "crosshair"; });
+  $("acancel").addEventListener("click", () => { adding = false; if (drawn) map.removeLayer(drawn); drawn = null; $("addbox").hidden = true; map.getContainer().style.cursor = ""; });
+  map.on("click", e => {
+    if (!adding) return;
+    if (!corner) { corner = e.latlng; $("addstep").textContent = "Now click the opposite corner."; return; }
+    const b = [Math.min(corner.lng, e.latlng.lng), Math.min(corner.lat, e.latlng.lat), Math.max(corner.lng, e.latlng.lng), Math.max(corner.lat, e.latlng.lat)].map(v => +v.toFixed(4));
+    corner = null; box = b;
+    if (drawn) map.removeLayer(drawn);
+    drawn = L.rectangle([[b[1], b[0]], [b[3], b[2]]], {color: colour.WATCH, weight: 2, dashArray: "6 4"}).addTo(map);
+    const [w, h] = kmOf(b);
+    const ok = w >= 1 && h >= 1 && w <= 25 && h <= 25;
+    $("asize").textContent = `Box ${w.toFixed(1)} × ${h.toFixed(1)} km. ` + (ok ? "Good size." : "Must be between 1 and 25 km on each side: click two new corners.");
+    $("asend").disabled = !ok; $("addform").hidden = false; $("addstep").textContent = "Box drawn. Click two new corners to redraw it.";
+  });
+  $("asend").addEventListener("click", () => {
+    const name = $("aname").value.trim();
+    if (!name) { $("aname").focus(); $("asize").textContent = "Give the valley a name first."; return; }
+    if (!box || !data || !data.repo) return;
+    const req = {name, bbox: box, lakes: $("alakes").checked, damage: $("adamage").checked};
+    const body = "Add this valley to the flood watch.\n\n```json\n" + JSON.stringify(req, null, 2) + "\n```\n";
+    const url = `https://github.com/${data.repo}/issues/new?labels=add-area&title=${encodeURIComponent("Watch area: " + name)}&body=${encodeURIComponent(body)}`;
+    const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
+    $("addstep").textContent = "Request opened on GitHub. Submit it there.";
+  });
+
+  fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => { data = d; render(); })
+    .catch(() => { $("meta").textContent = "Could not load the latest results."; });
+}
+</script>
+</body>
+</html>

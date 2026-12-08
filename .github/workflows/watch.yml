@@ -12,10 +12,15 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: flood-watch
   cancel-in-progress: false
+
+env:
+  SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
 
 jobs:
   watch:
@@ -52,7 +57,22 @@ jobs:
           git config user.email "flood-watch-bot@users.noreply.github.com"
           git add results state
           git diff --cached --quiet || git commit -m "Flood watch run $(date -u +%F)"
+          git pull --rebase --autostash -q || true
           git push
+
+      - name: Build the dashboard
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python run.py site --out public
+
+      - name: Email the alert list
+        env:
+          ALERT_EMAILS: ${{ secrets.ALERT_EMAILS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python run.py notify
 
       - name: Open an issue for anything new
         env:
@@ -63,6 +83,10 @@ jobs:
             gh issue create --title "Flood watch: $n new item(s) on $(date -u +%F)" --body-file results/latest.md
           fi
 
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
       - name: Keep the images and maps from this run
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,3 +95,13 @@ jobs:
           path: output
           retention-days: 30
           if-no-files-found: ignore
+
+  publish:
+    needs: watch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
