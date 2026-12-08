@@ -58,9 +58,11 @@ RADAR_NEW_WATER_HA = 1.0
 CONFIRM_TOLERANCE_PX = 3      # ~30 m: two passes may outline the same lake slightly differently
 CONFIRM_MIN_OVERLAP_PX = 10
 REPEAT_SPOT_PX = 8            # ~80 m: a WATCH this close to an earlier one counts as the same spot   # at least 0.1 ha of the new sighting must touch the previous pass's dark water
-CONFIRM = {"optical": 1, "radar": 2, "nisar": 2}   # passes in a row above the limit before an alert
+CONFIRM = {"optical": 2, "radar": 2, "nisar": 2}   # passes in a row above the limit before an alert
 RADAR_REPEAT_DAYS = 12        # Sentinel-1 returns to the same orbit (same viewing angle) every 12 days
 REGIONAL_SHARE = 0.5
+FRAGMENT_GAP_PX = 10          # ~100 m: a smaller "lake" this close to a bigger one is a piece of it
+                              # (ice splits a freezing lake's open water into separate patches)
 RADAR_MIN_LAKE_HA = 5.0       # radar at 10 m is too noisy (+-1 ha) to judge smaller lakes in steep terrain
 RADAR_MIN_SEEN_SHARE = 0.5    # ...and only from an orbit that sees at least half the lake (rest is hidden by slopes)          # if this share of lakes "grow" on the same pass, it's season/sensor, not a lake
 
@@ -160,6 +162,20 @@ def inventory(optical_masks, px_m2, transform):
     return order, relabel
 
 
+def fragments(labels, lakes):
+    """{lake id: id of the bigger lake it sits next to}, for inventory pieces within FRAGMENT_GAP_PX
+    of a bigger lake. Such pieces never raise their own alerts: the bigger lake's growth covers them."""
+    out = {}
+    struct = np.ones((3, 3), bool)
+    size = {l["id"]: l["max_ha"] for l in lakes}
+    for l in lakes:
+        near = ndimage.binary_dilation(labels == l["id"], structure=struct, iterations=FRAGMENT_GAP_PX)
+        others = {int(v) for v in np.unique(labels[near]) if v and v != l["id"] and size.get(int(v), 0) > l["max_ha"]}
+        if others:
+            out[l["id"]] = max(others, key=lambda k: size[k])
+    return out
+
+
 def zones(labels, n):
     """Per lake: (zone, core). Water is counted in the zone (lake + ~30 m to catch growth);
     visibility is judged on the core (the lake's largest extent), so shadowed slopes around
@@ -198,12 +214,14 @@ def measure(obs, lake_zones, px_m2):
     return rows
 
 
-def judge(rows, period_start, lake_sizes=None):
+def judge(rows, period_start, lake_sizes=None, fragment_of=None):
     """Baselines and alerts per lake, sensor and track. Mutates rows; returns (baselines, alerts).
 
     lake_sizes: {lake id: max ha}. Radar never raises an alert for lakes under RADAR_MIN_LAKE_HA;
-    their radar values are still recorded and charted ("radar: watch only")."""
+    their radar values are still recorded and charted ("radar: watch only").
+    fragment_of: {lake id: bigger lake id} - pieces of a bigger lake raise no alerts of their own."""
     lake_sizes = lake_sizes or {}
+    fragment_of = fragment_of or {}
     start = date.fromisoformat(period_start)
     baselines, alerts = {}, []
     keys = sorted({(r["lake"], r["sensor"], r.get("track", "")) for r in rows})
@@ -230,6 +248,9 @@ def judge(rows, period_start, lake_sizes=None):
             r["baseline_ha"] = round(b_ha, 2)
             if r["date"] in base_dates:
                 r["role"] = "baseline"
+                continue
+            if lake in fragment_of:
+                r["role"] = f"part of lake {fragment_of[lake]}"
                 continue
             r["role"] = "radar: watch only (lake too small)" if watch_only else "checked"
             grow = r["water_ha"] - b_ha

@@ -182,7 +182,11 @@ def run_lake_event(cl, areas, event, use_radar=True, use_nisar=True):
     rad_obs.sort(key=lambda o: (o[0], o[1]))
 
     rows = lakes.measure(opt_obs + rad_obs, lake_zones, px_m2)
-    _, alerts = lakes.judge(rows, event["from"], {l["id"]: l["max_ha"] for l in lake_list})
+    frag = lakes.fragments(labels, lake_list) if lake_list else {}
+    if frag:
+        print(f"  {len(frag)} small lake(s) sit next to a bigger lake and count as part of it: "
+              + ", ".join(f"{k} -> {v}" for k, v in sorted(frag.items())))
+    _, alerts = lakes.judge(rows, event["from"], {l["id"]: l["max_ha"] for l in lake_list}, frag)
     snow = lakes.snow_prone(opt_scl)
     new_alerts, watches = lakes.radar_new_water(rad_obs, lake_zones, event["from"], px_m2, exclude=snow)
     alerts += new_alerts
@@ -291,17 +295,33 @@ def _key(area_id, kind, item):
 
 
 def auto_damage(cl, area_id, area, today, days):
-    """Latest clear image vs the clear image before it. Returns the result dict, or None."""
+    """Automatic damage check: a reference image at least REF_GAP_DAYS before the latest two clear
+    images; change must show on BOTH latest images and form a patch of 5 ha or more."""
     from datetime import date, timedelta
     from floodwatch import scenes
-    start = (today - timedelta(days=days)).isoformat()
+    start = (today - timedelta(days=days + 60)).isoformat()
     clear, _ = scenes.clear_dates(cl, area_id, area["bbox"], start, today.isoformat(), DATA, max_cloud=20.0)
-    if len(clear) < 2:
+    recent = [d for d in clear if d >= (today - timedelta(days=days)).isoformat()]
+    if len(recent) < 2:
         print(f"  damage: fewer than 2 clear images in the last {days} days - skipped")
         return None
-    before, after = clear[-2], clear[-1]
-    ev = {"id": f"watch-{area_id}-damage-{after}", "name": f"{area['name']}: change {before} to {after}"}
-    return detect_pair(cl, ev, area_id, area, before, after)
+    a1, a2 = recent[-2], recent[-1]
+    refs = [d for d in clear if (date.fromisoformat(a1) - date.fromisoformat(d)).days >= REF_GAP_DAYS]
+    if not refs:
+        print(f"  damage: no clear reference image {REF_GAP_DAYS}+ days before {a1} - skipped")
+        return None
+    ref = refs[-1]
+    paths = [scenes.get_image(cl, area_id, area["bbox"], d, DATA) for d in (ref, a1, a2)]
+    change, hidden, r, a, stats = detect.persistent_change(*paths)
+    ev = {"id": f"watch-{area_id}-damage-{a2}", "name": f"{area['name']}: {ref} vs {a1} and {a2}"}
+    res = report.write_all(OUT / ev["id"], ev, area, ref, a2, change, hidden, r, a, stats)
+    res["confirmed_on"] = [a1, a2]
+    print(f"  damage: {ref} -> {a1} + {a2}: {stats['area_km2']} km2 in patches of 5 ha+ "
+          f"({stats['scattered_km2_ignored']} km2 scattered, ignored), {stats['hidden_pct']}% hidden")
+    return res
+
+
+REF_GAP_DAYS = 20
 
 
 def run_watch(days=60, only=None):
@@ -347,8 +367,9 @@ def run_watch(days=60, only=None):
                         new_items.append({"area": area_id, "name": area["name"], "level": "WATCH", "kind": "damage",
                                           "date": d["after"], "lat": round((lat1 + lat2) / 2, 3),
                                           "lon": round((lon1 + lon2) / 2, 3),
-                                          "reason": f"{d['area_km2']} km2 of vegetation turned bare between "
-                                                    f"{d['before']} and {d['after']} ({d['hidden_pct']}% hidden)"})
+                                          "reason": f"{d['area_km2']} km2 of green ground turned bare since "
+                                                    f"{d['before']}, seen on both {d['confirmed_on'][0]} and "
+                                                    f"{d['confirmed_on'][1]} ({d['hidden_pct']}% hidden)"})
             status["ok"] = True
         except Exception as e:  # one area failing shouldn't stop the others
             status["ok"] = False
