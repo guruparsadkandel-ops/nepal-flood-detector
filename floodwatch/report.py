@@ -56,6 +56,8 @@ def cap_xml(event_name, area_name, bbox, headline, description, severity="Severe
     now = sent or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
     lon1, lat1, lon2, lat2 = bbox
     polygon = f"{lat1},{lon1} {lat1},{lon2} {lat2},{lon2} {lat2},{lon1} {lat1},{lon1}"
+    web_line = f"\n    <web>{escape(web)}</web>" if web else ""
+    circle_line = f"\n      <circle>{point[0]},{point[1]} 0.5</circle>" if point else ""
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>{escape(identifier or str(uuid.uuid4()))}</identifier>
@@ -71,12 +73,10 @@ def cap_xml(event_name, area_name, bbox, headline, description, severity="Severe
     <severity>{escape(severity)}</severity>
     <certainty>{escape(certainty)}</certainty>
     <headline>{escape(headline)}</headline>
-    <description>{escape(description)}</description>{f"""
-    <web>{escape(web)}</web>""" if web else ""}
+    <description>{escape(description)}</description>{web_line}
     <area>
       <areaDesc>{escape(area_name)}</areaDesc>
-      <polygon>{polygon}</polygon>{f"""
-      <circle>{point[0]},{point[1]} 0.5</circle>""" if point else ""}
+      <polygon>{polygon}</polygon>{circle_line}
     </area>
   </info>
 </alert>
