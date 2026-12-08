@@ -169,6 +169,7 @@ To watch another valley, add it to `config/areas.json` and `config/watch.json`.
 | Test | Result |
 |---|---|
 | Trishuli 2026, hackathon files | 2.24 km² flagged |
+| **Trishuli 2026 vs the official Copernicus EMS map (EMSR927 AOI03, 27 Aug)** | **Precision 96.8%** (99.5% within 20 m), **recall 59.9%**, F1 0.74 along the mapped corridor. Of the official debris area that was green before the flood, **88.5% caught**. Most misses are riverbed that was already bare. Re-run: `python run.py validate ...` |
 | Lhende Khola 2026, debris damage (12 Aug → 28 Sep) | **5.05 km²** of forest turned to debris, 18% of the box hidden |
 | Lhende Khola 2026, barrier lake | **WATCH on 28 Aug, 2 days after the flood, seen by both radars the same day.** NISAR: 2.8 ha, long and narrow, about 25 m from the reported lake position (28.3329 N, 85.4825 E). Sentinel-1: 1.3 ha, about 200 m away. Not an ALERT: gone on the next passes (31 Aug, 9 Sep), so the lake drained or filled within days. Other watches on the debris field repeat every 12 days at the same spots, which points to terrain/debris. |
 | Thame 2024, 11 upstream lakes, May–Aug | No false alarms through the monsoon. The 3.5 ha lake that burst was too small for free radar and never clear in optical in July: **not caught**. |
@@ -187,5 +188,7 @@ To watch another valley, add it to `config/areas.json` and `config/watch.json`.
   images, Dig Tsho went from 31 to 37 ha between April and June with no alert.
 - **Sudden failures:** the tool sees the conditions that build up before a flood. It cannot see a
   dam fail on the day; for that you need river gauges and sirens.
+- **Debris on ground that was already bare** (riverbed, gravel bars) is not seen as change: that is
+  most of the 40% the detector missed against the official map.
 - **Damage isn't classified:** landslides, construction and harvested fields can also be flagged as
   damage. That is why validation against official maps matters.

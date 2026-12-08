@@ -10,6 +10,9 @@ AFTER the flood (damage):
 Automatic (what the scheduled GitHub run does):
   python run.py watch [--days 60] [--areas lhende thame-lakes]
 
+Accuracy against an official map:
+  python run.py validate --before ..\\edge-case-data\\before --after ..\\edge-case-data\\after --official validation\\emsr927_aoi03.geojson
+
 Other:
   python run.py check                                          test your Copernicus login
   python run.py scan   --area thame --from 2024-07-01 --to 2024-09-30
@@ -420,6 +423,11 @@ def main():
     k.add_argument("--no-radar", action="store_true", help="no Sentinel-1 radar")
     k.add_argument("--no-nisar", action="store_true", help="no NISAR radar (needs a NASA Earthdata login)")
     sub.add_parser("events")
+    va = sub.add_parser("validate", help="compare damage detection with an official map")
+    va.add_argument("--before", required=True, help="6-band .tif, or a folder of B02/B03/B04/B08 exports")
+    va.add_argument("--after", required=True)
+    va.add_argument("--official", required=True, help="GeoJSON with observedEventA / areaOfInterestA / notAnalysedA")
+    va.add_argument("--name", default="validation")
     wt = sub.add_parser("watch", help="check every area in config/watch.json over the last N days")
     wt.add_argument("--days", type=int, default=60)
     wt.add_argument("--areas", nargs="*", help="only these area ids")
@@ -463,6 +471,21 @@ def main():
         if args.event:
             ev["event_date"] = args.event
         run_lake_event(client(), areas, ev, use_radar=not args.no_radar, use_nisar=not args.no_nisar)
+
+    elif args.cmd == "validate":
+        from floodwatch import validate
+        tmp = DATA / "validate"
+        tmp.mkdir(parents=True, exist_ok=True)
+        bp = Path(args.before) if Path(args.before).is_file() else stack_local(args.before, tmp / "before.tif")
+        ap = Path(args.after) if Path(args.after).is_file() else stack_local(args.after, tmp / "after.tif")
+        res, parts = validate.compare(bp, ap, args.official)
+        out = OUT / args.name
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "validation.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+        validate.overlay_png(*parts, out / "overlay.png")
+        for k, v in res.items():
+            print(f"  {k:32}{v}")
+        print(f"  files: {out}")
 
     elif args.cmd == "watch":
         run_watch(args.days, args.areas)
