@@ -1,0 +1,52 @@
+{
+  "trishuli": {
+    "name": "Trishuli / Bhote Koshi (Rasuwa)",
+    "bbox": [
+      85.11760711669923,
+      27.90751346574985,
+      85.20223617553712,
+      28.002586197411315
+    ],
+    "note": "Same box as the hackathon images."
+  },
+  "thame": {
+    "name": "Thame (Solukhumbu)",
+    "bbox": [
+      86.6,
+      27.8,
+      86.7,
+      27.9
+    ],
+    "note": "Approximate. Check in Copernicus Browser that the village and the valley above it are inside."
+  },
+  "thame-lakes": {
+    "name": "Lakes above Thame",
+    "bbox": [
+      86.55,
+      27.83,
+      86.67,
+      27.93
+    ],
+    "note": "Checked on real 2024 images: holds Dig Tsho (~37 ha) and the cluster of small lakes north of it. The lake watch finds every lake in the box by itself."
+  },
+  "melamchi": {
+    "name": "Melamchi (Sindhupalchok)",
+    "bbox": [
+      85.5,
+      27.82,
+      85.62,
+      28.02
+    ],
+    "note": "Approximate. Covers the river from the upper valley down to Melamchi Bazaar."
+  },
+  "lhende": {
+    "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+    "bbox": [
+      85.44,
+      28.3,
+      85.53,
+      28.36
+    ],
+    "note": "Around the barrier lake reported at about 28.3329 N, 85.4825 E after the 26 Aug 2026 flood (~770 m long). A second barrier lake further upstream (Chhochen Khola - Purepu Tsangpo confluence) is outside this box."
+  }
+}

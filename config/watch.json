@@ -1,0 +1,21 @@
+{
+  "areas": [
+    {
+      "area": "lhende",
+      "lakes": true,
+      "damage": true,
+      "nisar": true
+    },
+    {
+      "area": "thame-lakes",
+      "lakes": true,
+      "damage": false,
+      "nisar": true
+    },
+    {
+      "area": "trishuli",
+      "lakes": false,
+      "damage": true
+    }
+  ]
+}

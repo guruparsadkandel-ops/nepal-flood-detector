@@ -1,0 +1,46 @@
+[
+  {
+    "id": "lhende-2026",
+    "type": "lakes",
+    "area": "lhende",
+    "name": "Barrier lake on the Lhende Khola after the 26 August 2026 flood",
+    "from": "2026-07-27",
+    "to": "2026-10-15",
+    "event_date": "2026-08-26"
+  },
+  {
+    "id": "lhende-damage-2026",
+    "area": "lhende",
+    "name": "Debris damage on the Lhende Khola, 26 August 2026 flood",
+    "before": "2026-08-12",
+    "after": "2026-09-28"
+  },
+  {
+    "id": "thame-lakes-2024",
+    "type": "lakes",
+    "area": "thame-lakes",
+    "name": "Lakes above Thame before the flood of 16 August 2024",
+    "from": "2024-05-15",
+    "to": "2024-08-15",
+    "event_date": "2024-08-16"
+  },
+  {
+    "id": "trishuli-2026",
+    "area": "trishuli",
+    "name": "Trishuli / Bhote Koshi flood, August 2026",
+    "before": "2026-08-12",
+    "after": "2026-08-27"
+  },
+  {
+    "id": "thame-2024",
+    "area": "thame",
+    "name": "Thame glacial lake flood, 16 August 2024",
+    "event_date": "2024-08-16"
+  },
+  {
+    "id": "melamchi-2021",
+    "area": "melamchi",
+    "name": "Melamchi flood, 15 June 2021",
+    "event_date": "2021-06-15"
+  }
+]
