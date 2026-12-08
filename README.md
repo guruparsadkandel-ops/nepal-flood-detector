@@ -42,7 +42,9 @@ The tool downloads the images itself and picks the cloud-free dates.
 - **Alert** when either happens:
   - A lake grows **25% or more and by at least 0.5 ha** over its baseline. Radar must show this
     on 2 passes in a row from the same orbit.
-  - A **new lake** appears (it was under 0.2 ha at baseline).
+  - A **new lake** appears (it was under 0.2 ha at baseline). A small "lake" within 100 m of a
+    bigger one counts as part of it, because ice splits a freezing lake into patches.
+  - Optical alerts need two clear dates.
   - **Radar, new water:** 1 ha or more of new dark water appears outside the known lakes,
     where it wasn't dark on any baseline pass, for example a river dammed by a landslide or
     flood debris.
@@ -140,7 +142,11 @@ Downloads are cached in `data\`, so re-running doesn't download again.
 
 `python run.py watch` checks every area in `config/watch.json` over the last 60 days:
 - the lake watch (both radars and optical) on each area;
-- for areas with `"damage": true`, the latest clear Sentinel-2 image against the one before it.
+- for areas with `"damage": true`, a damage check built to avoid false alarms: a reference image at
+  least 20 days earlier against the **two** latest clear images. A pixel counts only if it is bare
+  in both, and only patches of **5 ha or more** are kept. One hazy or foggy image can't fake
+  damage, and harvested fields are too scattered to count. (On the real 2026 flood this still finds
+  4.7 km²; on quiet periods it finds 0.)
 
 It writes `results/latest.md` and `results/latest.json`. Only items not reported on an earlier
 run count as new; `state/seen.json` remembers what was already reported. Single-pass watches at
