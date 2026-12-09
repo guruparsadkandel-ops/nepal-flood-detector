@@ -126,6 +126,8 @@ def build(root, out_dir, site_url=None, repo=None):
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>urn:nepal-flood-detector:feed</id>
   <title>Nepal Flood Detector: current watches and alerts</title>
+  <author><name>Guru Prasad Kandel</name><email>guruparsadkandel@gmail.com</email></author>
+  <rights>© 2026 Guru Prasad Kandel</rights>
   <updated>{now}</updated>
   <link rel="self" href="{escape(base + '/feed.xml' if base else 'feed.xml')}"/>
 {chr(10).join(entries)}

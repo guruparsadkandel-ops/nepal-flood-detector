@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use or refer to this work, please cite it as below."
+title: "Nepal Flood Detector: satellite watch for glacial and landslide-dammed lakes and flood damage"
+authors:
+  - family-names: Kandel
+    given-names: Guru Prasad
+    email: guruparsadkandel@gmail.com
+version: 1.0.0
+date-released: 2026-12-09
+repository-code: "https://github.com/guruparsadkandel-ops/nepal-flood-detector"
+url: "https://guruparsadkandel-ops.github.io/nepal-flood-detector/"
+license-url: "https://github.com/guruparsadkandel-ops/nepal-flood-detector/blob/main/LICENSE"
+keywords: [Nepal, GLOF, landslide dam, Sentinel-1, Sentinel-2, NISAR, flood mapping]

@@ -1,5 +1,7 @@
 # Nepal flood detector
 
+Built by **Guru Prasad Kandel** (guruparsadkandel@gmail.com). © 2026, all rights reserved: see [LICENSE](LICENSE).
+
 Free Sentinel-2 satellite images, checked automatically, for two jobs:
 
 1. **Before the flood (lake watch):** tracks the water in glacial and blocked lakes upstream on every
@@ -234,3 +236,10 @@ You can still add a valley by hand in `config/areas.json` and `config/watch.json
   most of the 40% the detector missed against the official map.
 - **Damage isn't classified:** landslides, construction and harvested fields can also be flagged as
   damage. That is why validation against official maps matters.
+
+## Author and licence
+
+Designed, built and validated by Guru Prasad Kandel. The code is **not** open source: you may read it
+and run it to check the results, but operational use (including by government agencies), copying,
+modifying or redistributing it needs written permission. See [LICENSE](LICENSE). To cite it, use
+[CITATION.cff](CITATION.cff).

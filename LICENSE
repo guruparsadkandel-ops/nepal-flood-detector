@@ -1,0 +1,24 @@
+Copyright (c) 2026 Guru Prasad Kandel. All rights reserved.
+
+Nepal Flood Detector (code, method, configuration, documentation and validation
+results in this repository).
+
+You may view this repository and run the code to evaluate it, for example to
+check the published results.
+
+Any other use needs written permission from the author. This includes
+operational or production use by any government body, agency, company or
+organisation, and copying, modifying, redistributing or selling the code or any
+part of it, or a work derived from it.
+
+To ask for permission or a licence, contact Guru Prasad Kandel at
+guruparsadkandel@gmail.com.
+
+Satellite data used by this software stays under its own terms (Copernicus
+Sentinel data: free and open; NASA NISAR data: NASA Earthdata terms). Copernicus
+Emergency Management Service layers in validation/ are (c) European Union and
+are included for validation only.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IT IS NOT AN
+OFFICIAL WARNING SERVICE. THE AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGE OR
+OTHER LIABILITY ARISING FROM ITS USE.

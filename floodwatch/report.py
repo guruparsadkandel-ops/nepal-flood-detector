@@ -61,7 +61,7 @@ def cap_xml(event_name, area_name, bbox, headline, description, severity="Severe
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>{escape(identifier or str(uuid.uuid4()))}</identifier>
-  <sender>nepal-flood-detector</sender>
+  <sender>guruparsadkandel@gmail.com</sender>
   <sent>{now}</sent>
   <status>{escape(status)}</status>
   <msgType>Alert</msgType>

@@ -1,0 +1,19 @@
+{
+  "title": "Nepal Flood Detector: satellite watch for glacial and landslide-dammed lakes and flood damage",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Kandel, Guru Prasad"
+    }
+  ],
+  "description": "Watches Nepal's high valleys with free Sentinel-1, Sentinel-2 and NISAR satellite data for new or growing lakes (landslide dams, glacial lakes) and maps flood damage. Validated on the 2026 Lhende Khola barrier lake and the August 2026 Trishuli flood (Copernicus EMSR927).",
+  "keywords": [
+    "Nepal",
+    "GLOF",
+    "landslide dam",
+    "Sentinel-1",
+    "Sentinel-2",
+    "NISAR",
+    "flood mapping"
+  ]
+}
