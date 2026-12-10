@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-09",
+  "run_date": "2026-12-10",
   "window_days": 60,
   "areas": [
     {
@@ -12,7 +12,7 @@
           "id": 1,
           "lat": 28.30118,
           "lon": 85.47668,
-          "max_ha": 0.71,
+          "max_ha": 0.72,
           "rows": [
             646,
             654
@@ -26,7 +26,7 @@
           "id": 2,
           "lat": 28.35036,
           "lon": 85.47837,
-          "max_ha": 0.66,
+          "max_ha": 0.67,
           "rows": [
             102,
             111
@@ -66,11 +66,11 @@
         },
         {
           "id": 5,
-          "lat": 28.3124,
+          "lat": 28.31249,
           "lon": 85.49541,
-          "max_ha": 0.48,
+          "max_ha": 0.52,
           "rows": [
-            523,
+            521,
             529
           ],
           "cols": [
@@ -136,29 +136,29 @@
         }
       ],
       "damage": {
-        "before": "2026-11-15",
-        "after": "2026-12-07",
+        "before": "2026-11-19",
+        "after": "2026-12-10",
         "area_km2": 0.0,
-        "hidden_pct": 13.9,
+        "hidden_pct": 4.6,
         "confirmed_on": [
-          "2026-12-05",
-          "2026-12-07"
+          "2026-12-09",
+          "2026-12-10"
         ]
       },
-      "damage_dir": "watch-lhende-damage-2026-12-07",
+      "damage_dir": "watch-lhende-damage-2026-12-10",
       "ok": true
     },
     {
       "area": "thame-lakes",
       "name": "Lakes above Thame",
-      "lakes_found": 18,
+      "lakes_found": 19,
       "lake_dir": "watch-thame-lakes-lakes",
       "lakes": [
         {
           "id": 1,
           "lat": 27.87435,
           "lon": 86.58663,
-          "max_ha": 35.74,
+          "max_ha": 35.79,
           "rows": [
             592,
             639
@@ -172,7 +172,7 @@
           "id": 2,
           "lat": 27.92467,
           "lon": 86.56473,
-          "max_ha": 4.52,
+          "max_ha": 4.72,
           "rows": [
             48,
             70
@@ -226,48 +226,62 @@
         },
         {
           "id": 6,
-          "lat": 27.84275,
-          "lon": 86.6193,
-          "max_ha": 1.33,
+          "lat": 27.84279,
+          "lon": 86.6194,
+          "max_ha": 1.46,
           "rows": [
-            956,
+            955,
             974
           ],
           "cols": [
             671,
-            693
+            695
           ]
         },
         {
           "id": 7,
           "lat": 27.90459,
-          "lon": 86.66721,
-          "max_ha": 0.95,
+          "lon": 86.66715,
+          "max_ha": 1.09,
           "rows": [
             275,
             287
           ],
           "cols": [
-            1144,
+            1143,
             1163
           ]
         },
         {
           "id": 8,
           "lat": 27.85052,
-          "lon": 86.66411,
-          "max_ha": 0.9,
+          "lon": 86.66416,
+          "max_ha": 1.05,
           "rows": [
             870,
             888
           ],
           "cols": [
             1116,
-            1130
+            1131
           ]
         },
         {
           "id": 9,
+          "lat": 27.9083,
+          "lon": 86.61361,
+          "max_ha": 0.93,
+          "rows": [
+            232,
+            248
+          ],
+          "cols": [
+            618,
+            634
+          ]
+        },
+        {
+          "id": 10,
           "lat": 27.92286,
           "lon": 86.56595,
           "max_ha": 0.84,
@@ -281,7 +295,7 @@
           ]
         },
         {
-          "id": 10,
+          "id": 11,
           "lat": 27.8338,
           "lon": 86.56448,
           "max_ha": 0.78,
@@ -295,7 +309,7 @@
           ]
         },
         {
-          "id": 11,
+          "id": 12,
           "lat": 27.90477,
           "lon": 86.5815,
           "max_ha": 0.72,
@@ -309,7 +323,7 @@
           ]
         },
         {
-          "id": 12,
+          "id": 13,
           "lat": 27.90071,
           "lon": 86.57622,
           "max_ha": 0.72,
@@ -320,20 +334,6 @@
           "cols": [
             253,
             263
-          ]
-        },
-        {
-          "id": 13,
-          "lat": 27.90812,
-          "lon": 86.61366,
-          "max_ha": 0.53,
-          "rows": [
-            236,
-            248
-          ],
-          "cols": [
-            620,
-            633
           ]
         },
         {
@@ -352,6 +352,20 @@
         },
         {
           "id": 15,
+          "lat": 27.91101,
+          "lon": 86.55691,
+          "max_ha": 0.44,
+          "rows": [
+            208,
+            212
+          ],
+          "cols": [
+            62,
+            74
+          ]
+        },
+        {
+          "id": 16,
           "lat": 27.85667,
           "lon": 86.56961,
           "max_ha": 0.4,
@@ -365,7 +379,21 @@
           ]
         },
         {
-          "id": 16,
+          "id": 17,
+          "lat": 27.91698,
+          "lon": 86.59959,
+          "max_ha": 0.36,
+          "rows": [
+            137,
+            151
+          ],
+          "cols": [
+            486,
+            490
+          ]
+        },
+        {
+          "id": 18,
           "lat": 27.90297,
           "lon": 86.61493,
           "max_ha": 0.36,
@@ -379,21 +407,7 @@
           ]
         },
         {
-          "id": 17,
-          "lat": 27.91707,
-          "lon": 86.59959,
-          "max_ha": 0.32,
-          "rows": [
-            137,
-            149
-          ],
-          "cols": [
-            486,
-            490
-          ]
-        },
-        {
-          "id": 18,
+          "id": 19,
           "lat": 27.89537,
           "lon": 86.66116,
           "max_ha": 0.32,
@@ -413,20 +427,33 @@
       "area": "trishuli",
       "name": "Trishuli / Bhote Koshi (Rasuwa)",
       "damage": {
-        "before": "2026-11-10",
-        "after": "2026-12-02",
-        "area_km2": 0.0,
-        "hidden_pct": 15.8,
+        "before": "2026-11-12",
+        "after": "2026-12-10",
+        "area_km2": 0.223,
+        "hidden_pct": 19.1,
         "confirmed_on": [
-          "2026-11-30",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-10"
         ]
       },
-      "damage_dir": "watch-trishuli-damage-2026-12-02",
+      "damage_dir": "watch-trishuli-damage-2026-12-10",
       "ok": true
     }
   ],
-  "new": [],
+  "new": [
+    {
+      "area": "trishuli",
+      "name": "Trishuli / Bhote Koshi (Rasuwa)",
+      "level": "WATCH",
+      "kind": "damage",
+      "date": "2026-12-10",
+      "lat": 27.955,
+      "lon": 85.16,
+      "reason": "0.223 km2 of green ground turned bare since 2026-11-12, seen on both 2026-12-02 and 2026-12-10 (19.1% hidden)",
+      "key": "trishuli|damage|2026-12-10|27.955,85.160",
+      "first_reported": "2026-12-10"
+    }
+  ],
   "current": [
     {
       "area": "thame-lakes",
@@ -442,6 +469,18 @@
       "lon": 86.66258,
       "key": "thame-lakes|lake|2026-11-20|27.884,86.663",
       "first_reported": "2026-12-08"
+    },
+    {
+      "area": "trishuli",
+      "name": "Trishuli / Bhote Koshi (Rasuwa)",
+      "level": "WATCH",
+      "kind": "damage",
+      "date": "2026-12-10",
+      "lat": 27.955,
+      "lon": 85.16,
+      "reason": "0.223 km2 of green ground turned bare since 2026-11-12, seen on both 2026-12-02 and 2026-12-10 (19.1% hidden)",
+      "key": "trishuli|damage|2026-12-10|27.955,85.160",
+      "first_reported": "2026-12-10"
     }
   ]
 }

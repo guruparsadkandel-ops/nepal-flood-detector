@@ -10,5 +10,24 @@
   "areas_checked": 3,
   "errors": 0,
   "new": []
+ },
+ {
+  "run_date": "2026-12-10",
+  "areas_checked": 3,
+  "errors": 0,
+  "new": [
+   {
+    "area": "trishuli",
+    "name": "Trishuli / Bhote Koshi (Rasuwa)",
+    "level": "WATCH",
+    "kind": "damage",
+    "date": "2026-12-10",
+    "lat": 27.955,
+    "lon": 85.16,
+    "reason": "0.223 km2 of green ground turned bare since 2026-11-12, seen on both 2026-12-02 and 2026-12-10 (19.1% hidden)",
+    "key": "trishuli|damage|2026-12-10|27.955,85.160",
+    "first_reported": "2026-12-10"
+   }
+  ]
  }
 ]
