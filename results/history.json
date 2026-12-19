@@ -41,5 +41,27 @@
   "areas_checked": 3,
   "errors": 0,
   "new": []
+ },
+ {
+  "run_date": "2026-12-19",
+  "areas_checked": 3,
+  "errors": 0,
+  "new": [
+   {
+    "area": "thame-lakes",
+    "name": "Lakes above Thame",
+    "level": "WATCH",
+    "kind": "lake",
+    "date": "2026-12-17",
+    "reason": "possible new lake 1.4 ha (one radar pass; not yet seen again on a later day)",
+    "sensor": "radar",
+    "both_radars_same_day": false,
+    "repeat_spot": false,
+    "lat": 27.83574,
+    "lon": 86.64338,
+    "key": "thame-lakes|lake|2026-12-17|27.836,86.643",
+    "first_reported": "2026-12-19"
+   }
+  ]
  }
 ]
