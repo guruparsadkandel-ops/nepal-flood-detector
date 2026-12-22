@@ -1,11 +1,11 @@
 {
-  "run_date": "2026-12-19",
+  "run_date": "2026-12-22",
   "window_days": 60,
   "areas": [
     {
       "area": "lhende",
       "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
-      "lakes_found": 10,
+      "lakes_found": 9,
       "lake_dir": "watch-lhende-lakes",
       "lakes": [
         {
@@ -38,11 +38,11 @@
         },
         {
           "id": 3,
-          "lat": 28.35036,
+          "lat": 28.35041,
           "lon": 85.47837,
-          "max_ha": 0.67,
+          "max_ha": 0.68,
           "rows": [
-            102,
+            101,
             111
           ],
           "cols": [
@@ -94,20 +94,6 @@
         },
         {
           "id": 7,
-          "lat": 28.33584,
-          "lon": 85.45566,
-          "max_ha": 0.42,
-          "rows": [
-            263,
-            271
-          ],
-          "cols": [
-            143,
-            164
-          ]
-        },
-        {
-          "id": 8,
           "lat": 28.31009,
           "lon": 85.47571,
           "max_ha": 0.42,
@@ -121,21 +107,21 @@
           ]
         },
         {
-          "id": 9,
-          "lat": 28.35765,
-          "lon": 85.44913,
-          "max_ha": 0.32,
+          "id": 8,
+          "lat": 28.33584,
+          "lon": 85.45566,
+          "max_ha": 0.41,
           "rows": [
-            18,
-            34
+            263,
+            271
           ],
           "cols": [
-            86,
-            93
+            143,
+            164
           ]
         },
         {
-          "id": 10,
+          "id": 9,
           "lat": 28.3124,
           "lon": 85.47531,
           "max_ha": 0.31,
@@ -150,16 +136,16 @@
         }
       ],
       "damage": {
-        "before": "2026-11-22",
-        "after": "2026-12-15",
+        "before": "2026-11-25",
+        "after": "2026-12-20",
         "area_km2": 0.0,
-        "hidden_pct": 65.7,
+        "hidden_pct": 51.6,
         "confirmed_on": [
-          "2026-12-12",
-          "2026-12-15"
+          "2026-12-15",
+          "2026-12-20"
         ]
       },
-      "damage_dir": "watch-lhende-damage-2026-12-15",
+      "damage_dir": "watch-lhende-damage-2026-12-20",
       "ok": true
     },
     {
@@ -595,57 +581,26 @@
       "area": "trishuli",
       "name": "Trishuli / Bhote Koshi (Rasuwa)",
       "damage": {
-        "before": "2026-11-12",
-        "after": "2026-12-10",
-        "area_km2": 0.223,
-        "hidden_pct": 19.1,
+        "before": "2026-11-20",
+        "after": "2026-12-22",
+        "area_km2": 0.0,
+        "hidden_pct": 26.8,
         "confirmed_on": [
-          "2026-12-02",
-          "2026-12-10"
+          "2026-12-10",
+          "2026-12-22"
         ]
       },
-      "damage_dir": "watch-trishuli-damage-2026-12-10",
+      "damage_dir": "watch-trishuli-damage-2026-12-22",
       "ok": true
     }
   ],
-  "new": [
-    {
-      "area": "thame-lakes",
-      "name": "Lakes above Thame",
-      "level": "WATCH",
-      "kind": "lake",
-      "date": "2026-12-17",
-      "reason": "possible new lake 1.4 ha (one radar pass; not yet seen again on a later day)",
-      "sensor": "radar",
-      "both_radars_same_day": false,
-      "repeat_spot": false,
-      "lat": 27.83574,
-      "lon": 86.64338,
-      "key": "thame-lakes|lake|2026-12-17|27.836,86.643",
-      "first_reported": "2026-12-19"
-    }
-  ],
+  "new": [],
   "current": [
     {
       "area": "thame-lakes",
       "name": "Lakes above Thame",
       "level": "WATCH",
       "kind": "lake",
-      "date": "2026-11-20",
-      "reason": "possible new lake 1.2 ha (one radar pass; not yet seen again on a later day)",
-      "sensor": "radar",
-      "both_radars_same_day": false,
-      "repeat_spot": false,
-      "lat": 27.88448,
-      "lon": 86.66258,
-      "key": "thame-lakes|lake|2026-11-20|27.884,86.663",
-      "first_reported": "2026-12-08"
-    },
-    {
-      "area": "thame-lakes",
-      "name": "Lakes above Thame",
-      "level": "WATCH",
-      "kind": "lake",
       "date": "2026-12-17",
       "reason": "possible new lake 1.4 ha (one radar pass; not yet seen again on a later day)",
       "sensor": "radar",
@@ -655,18 +610,6 @@
       "lon": 86.64338,
       "key": "thame-lakes|lake|2026-12-17|27.836,86.643",
       "first_reported": "2026-12-19"
-    },
-    {
-      "area": "trishuli",
-      "name": "Trishuli / Bhote Koshi (Rasuwa)",
-      "level": "WATCH",
-      "kind": "damage",
-      "date": "2026-12-10",
-      "lat": 27.955,
-      "lon": 85.16,
-      "reason": "0.223 km2 of green ground turned bare since 2026-11-12, seen on both 2026-12-02 and 2026-12-10 (19.1% hidden)",
-      "key": "trishuli|damage|2026-12-10|27.955,85.160",
-      "first_reported": "2026-12-10"
     }
   ]
 }
