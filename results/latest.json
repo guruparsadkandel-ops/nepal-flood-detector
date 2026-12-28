@@ -1,26 +1,646 @@
 {
-  "run_date": "2026-12-25",
+  "run_date": "2026-12-28",
   "window_days": 60,
   "areas": [
     {
       "area": "lhende",
       "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
-      "ok": false,
-      "error": "https://sh.dataspace.copernicus.eu/api/v1/catalog/1.0.0/search -> 403: {\"code\":403,\"description\":\"Invalid or expired account.\"}"
+      "lakes_found": 14,
+      "lake_dir": "watch-lhende-lakes",
+      "lakes": [
+        {
+          "id": 1,
+          "lat": 28.31104,
+          "lon": 85.49327,
+          "max_ha": 3.0,
+          "rows": [
+            527,
+            555
+          ],
+          "cols": [
+            509,
+            535
+          ]
+        },
+        {
+          "id": 2,
+          "lat": 28.31964,
+          "lon": 85.49413,
+          "max_ha": 2.96,
+          "rows": [
+            431,
+            461
+          ],
+          "cols": [
+            515,
+            546
+          ]
+        },
+        {
+          "id": 3,
+          "lat": 28.32471,
+          "lon": 85.49092,
+          "max_ha": 2.28,
+          "rows": [
+            382,
+            398
+          ],
+          "cols": [
+            485,
+            513
+          ]
+        },
+        {
+          "id": 4,
+          "lat": 28.31738,
+          "lon": 85.49469,
+          "max_ha": 1.76,
+          "rows": [
+            455,
+            487
+          ],
+          "cols": [
+            518,
+            554
+          ]
+        },
+        {
+          "id": 5,
+          "lat": 28.31928,
+          "lon": 85.48801,
+          "max_ha": 1.08,
+          "rows": [
+            440,
+            460
+          ],
+          "cols": [
+            465,
+            476
+          ]
+        },
+        {
+          "id": 6,
+          "lat": 28.31475,
+          "lon": 85.49929,
+          "max_ha": 1.0,
+          "rows": [
+            492,
+            508
+          ],
+          "cols": [
+            574,
+            588
+          ]
+        },
+        {
+          "id": 7,
+          "lat": 28.30118,
+          "lon": 85.47668,
+          "max_ha": 0.72,
+          "rows": [
+            646,
+            654
+          ],
+          "cols": [
+            352,
+            367
+          ]
+        },
+        {
+          "id": 8,
+          "lat": 28.35041,
+          "lon": 85.47837,
+          "max_ha": 0.68,
+          "rows": [
+            101,
+            111
+          ],
+          "cols": [
+            371,
+            381
+          ]
+        },
+        {
+          "id": 9,
+          "lat": 28.31258,
+          "lon": 85.4951,
+          "max_ha": 0.68,
+          "rows": [
+            519,
+            529
+          ],
+          "cols": [
+            532,
+            548
+          ]
+        },
+        {
+          "id": 10,
+          "lat": 28.35059,
+          "lon": 85.47704,
+          "max_ha": 0.64,
+          "rows": [
+            97,
+            111
+          ],
+          "cols": [
+            358,
+            368
+          ]
+        },
+        {
+          "id": 11,
+          "lat": 28.31009,
+          "lon": 85.47571,
+          "max_ha": 0.42,
+          "rows": [
+            547,
+            556
+          ],
+          "cols": [
+            345,
+            355
+          ]
+        },
+        {
+          "id": 12,
+          "lat": 28.33584,
+          "lon": 85.45566,
+          "max_ha": 0.4,
+          "rows": [
+            263,
+            271
+          ],
+          "cols": [
+            143,
+            164
+          ]
+        },
+        {
+          "id": 13,
+          "lat": 28.33729,
+          "lon": 85.44138,
+          "max_ha": 0.36,
+          "rows": [
+            244,
+            258
+          ],
+          "cols": [
+            8,
+            19
+          ]
+        },
+        {
+          "id": 14,
+          "lat": 28.3124,
+          "lon": 85.47531,
+          "max_ha": 0.31,
+          "rows": [
+            520,
+            532
+          ],
+          "cols": [
+            341,
+            351
+          ]
+        }
+      ],
+      "damage": {
+        "before": "2026-11-25",
+        "after": "2026-12-20",
+        "area_km2": 0.0,
+        "hidden_pct": 51.6,
+        "confirmed_on": [
+          "2026-12-15",
+          "2026-12-20"
+        ]
+      },
+      "damage_dir": "watch-lhende-damage-2026-12-20",
+      "ok": true
     },
     {
       "area": "thame-lakes",
       "name": "Lakes above Thame",
-      "ok": false,
-      "error": "https://sh.dataspace.copernicus.eu/api/v1/catalog/1.0.0/search -> 403: {\"code\":403,\"description\":\"Invalid or expired account.\"}"
+      "lakes_found": 25,
+      "lake_dir": "watch-thame-lakes-lakes",
+      "lakes": [
+        {
+          "id": 1,
+          "lat": 27.87435,
+          "lon": 86.58678,
+          "max_ha": 32.65,
+          "rows": [
+            592,
+            639
+          ],
+          "cols": [
+            302,
+            422
+          ]
+        },
+        {
+          "id": 2,
+          "lat": 27.88561,
+          "lon": 86.60954,
+          "max_ha": 12.03,
+          "rows": [
+            464,
+            518
+          ],
+          "cols": [
+            559,
+            613
+          ]
+        },
+        {
+          "id": 3,
+          "lat": 27.83335,
+          "lon": 86.56443,
+          "max_ha": 6.65,
+          "rows": [
+            1053,
+            1085
+          ],
+          "cols": [
+            123,
+            161
+          ]
+        },
+        {
+          "id": 4,
+          "lat": 27.88597,
+          "lon": 86.61574,
+          "max_ha": 6.55,
+          "rows": [
+            462,
+            512
+          ],
+          "cols": [
+            629,
+            665
+          ]
+        },
+        {
+          "id": 5,
+          "lat": 27.88118,
+          "lon": 86.61564,
+          "max_ha": 4.9,
+          "rows": [
+            522,
+            558
+          ],
+          "cols": [
+            623,
+            669
+          ]
+        },
+        {
+          "id": 6,
+          "lat": 27.92476,
+          "lon": 86.56473,
+          "max_ha": 4.68,
+          "rows": [
+            48,
+            68
+          ],
+          "cols": [
+            126,
+            164
+          ]
+        },
+        {
+          "id": 7,
+          "lat": 27.88154,
+          "lon": 86.58384,
+          "max_ha": 4.04,
+          "rows": [
+            517,
+            555
+          ],
+          "cols": [
+            317,
+            349
+          ]
+        },
+        {
+          "id": 8,
+          "lat": 27.83452,
+          "lon": 86.55914,
+          "max_ha": 2.96,
+          "rows": [
+            1043,
+            1069
+          ],
+          "cols": [
+            77,
+            103
+          ]
+        },
+        {
+          "id": 9,
+          "lat": 27.88954,
+          "lon": 86.62204,
+          "max_ha": 2.88,
+          "rows": [
+            432,
+            463
+          ],
+          "cols": [
+            691,
+            727
+          ]
+        },
+        {
+          "id": 10,
+          "lat": 27.88154,
+          "lon": 86.60787,
+          "max_ha": 2.31,
+          "rows": [
+            522,
+            550
+          ],
+          "cols": [
+            562,
+            577
+          ]
+        },
+        {
+          "id": 11,
+          "lat": 27.8809,
+          "lon": 86.61173,
+          "max_ha": 1.72,
+          "rows": [
+            534,
+            552
+          ],
+          "cols": [
+            596,
+            619
+          ]
+        },
+        {
+          "id": 12,
+          "lat": 27.84279,
+          "lon": 86.6194,
+          "max_ha": 1.46,
+          "rows": [
+            955,
+            974
+          ],
+          "cols": [
+            671,
+            695
+          ]
+        },
+        {
+          "id": 13,
+          "lat": 27.90468,
+          "lon": 86.6671,
+          "max_ha": 1.41,
+          "rows": [
+            273,
+            287
+          ],
+          "cols": [
+            1142,
+            1163
+          ]
+        },
+        {
+          "id": 14,
+          "lat": 27.89103,
+          "lon": 86.57571,
+          "max_ha": 1.36,
+          "rows": [
+            423,
+            439
+          ],
+          "cols": [
+            245,
+            261
+          ]
+        },
+        {
+          "id": 15,
+          "lat": 27.83678,
+          "lon": 86.56179,
+          "max_ha": 1.24,
+          "rows": [
+            1023,
+            1039
+          ],
+          "cols": [
+            111,
+            121
+          ]
+        },
+        {
+          "id": 16,
+          "lat": 27.85052,
+          "lon": 86.66411,
+          "max_ha": 1.21,
+          "rows": [
+            870,
+            888
+          ],
+          "cols": [
+            1115,
+            1131
+          ]
+        },
+        {
+          "id": 17,
+          "lat": 27.9083,
+          "lon": 86.61361,
+          "max_ha": 1.1,
+          "rows": [
+            232,
+            248
+          ],
+          "cols": [
+            618,
+            634
+          ]
+        },
+        {
+          "id": 18,
+          "lat": 27.87801,
+          "lon": 86.58739,
+          "max_ha": 1.04,
+          "rows": [
+            569,
+            581
+          ],
+          "cols": [
+            357,
+            379
+          ]
+        },
+        {
+          "id": 19,
+          "lat": 27.83922,
+          "lon": 86.56809,
+          "max_ha": 1.04,
+          "rows": [
+            997,
+            1011
+          ],
+          "cols": [
+            171,
+            185
+          ]
+        },
+        {
+          "id": 20,
+          "lat": 27.92453,
+          "lon": 86.65415,
+          "max_ha": 1.02,
+          "rows": [
+            51,
+            70
+          ],
+          "cols": [
+            1018,
+            1032
+          ]
+        },
+        {
+          "id": 21,
+          "lat": 27.91101,
+          "lon": 86.55691,
+          "max_ha": 0.44,
+          "rows": [
+            208,
+            212
+          ],
+          "cols": [
+            62,
+            74
+          ]
+        },
+        {
+          "id": 22,
+          "lat": 27.85658,
+          "lon": 86.56941,
+          "max_ha": 0.43,
+          "rows": [
+            809,
+            815
+          ],
+          "cols": [
+            182,
+            200
+          ]
+        },
+        {
+          "id": 23,
+          "lat": 27.91698,
+          "lon": 86.59959,
+          "max_ha": 0.36,
+          "rows": [
+            137,
+            151
+          ],
+          "cols": [
+            486,
+            490
+          ]
+        },
+        {
+          "id": 24,
+          "lat": 27.90297,
+          "lon": 86.61493,
+          "max_ha": 0.36,
+          "rows": [
+            296,
+            302
+          ],
+          "cols": [
+            634,
+            644
+          ]
+        },
+        {
+          "id": 25,
+          "lat": 27.89537,
+          "lon": 86.66126,
+          "max_ha": 0.32,
+          "rows": [
+            379,
+            387
+          ],
+          "cols": [
+            1091,
+            1099
+          ]
+        }
+      ],
+      "ok": true
     },
     {
       "area": "trishuli",
       "name": "Trishuli / Bhote Koshi (Rasuwa)",
-      "ok": false,
-      "error": "https://sh.dataspace.copernicus.eu/api/v1/catalog/1.0.0/search -> 403: {\"code\":403,\"description\":\"Invalid or expired account.\"}"
+      "damage": {
+        "before": "2026-12-02",
+        "after": "2026-12-25",
+        "area_km2": 0.0,
+        "hidden_pct": 28.6,
+        "confirmed_on": [
+          "2026-12-22",
+          "2026-12-25"
+        ]
+      },
+      "damage_dir": "watch-trishuli-damage-2026-12-25",
+      "ok": true
     }
   ],
-  "new": [],
-  "current": []
+  "new": [
+    {
+      "area": "lhende",
+      "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+      "level": "WATCH",
+      "kind": "lake",
+      "date": "2026-12-22",
+      "reason": "possible new lake 1.0 ha (one radar pass; not yet seen again on a later day)",
+      "sensor": "radar",
+      "both_radars_same_day": false,
+      "repeat_spot": false,
+      "lat": 28.30652,
+      "lon": 85.49903,
+      "key": "lhende|lake|2026-12-22|28.307,85.499",
+      "first_reported": "2026-12-28"
+    }
+  ],
+  "current": [
+    {
+      "area": "lhende",
+      "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+      "level": "WATCH",
+      "kind": "lake",
+      "date": "2026-12-22",
+      "reason": "possible new lake 1.0 ha (one radar pass; not yet seen again on a later day)",
+      "sensor": "radar",
+      "both_radars_same_day": false,
+      "repeat_spot": false,
+      "lat": 28.30652,
+      "lon": 85.49903,
+      "key": "lhende|lake|2026-12-22|28.307,85.499",
+      "first_reported": "2026-12-28"
+    },
+    {
+      "area": "thame-lakes",
+      "name": "Lakes above Thame",
+      "level": "WATCH",
+      "kind": "lake",
+      "date": "2026-12-17",
+      "reason": "possible new lake 1.4 ha (one radar pass; not yet seen again on a later day)",
+      "sensor": "radar",
+      "both_radars_same_day": false,
+      "repeat_spot": false,
+      "lat": 27.83574,
+      "lon": 86.64338,
+      "key": "thame-lakes|lake|2026-12-17|27.836,86.643",
+      "first_reported": "2026-12-19"
+    }
+  ]
 }

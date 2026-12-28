@@ -75,5 +75,27 @@
   "areas_checked": 3,
   "errors": 3,
   "new": []
+ },
+ {
+  "run_date": "2026-12-28",
+  "areas_checked": 3,
+  "errors": 0,
+  "new": [
+   {
+    "area": "lhende",
+    "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+    "level": "WATCH",
+    "kind": "lake",
+    "date": "2026-12-22",
+    "reason": "possible new lake 1.0 ha (one radar pass; not yet seen again on a later day)",
+    "sensor": "radar",
+    "both_radars_same_day": false,
+    "repeat_spot": false,
+    "lat": 28.30652,
+    "lon": 85.49903,
+    "key": "lhende|lake|2026-12-22|28.307,85.499",
+    "first_reported": "2026-12-28"
+   }
+  ]
  }
 ]
