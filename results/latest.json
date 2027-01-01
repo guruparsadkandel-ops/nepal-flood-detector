@@ -1,11 +1,11 @@
 {
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "window_days": 60,
   "areas": [
     {
       "area": "lhende",
       "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
-      "lakes_found": 14,
+      "lakes_found": 15,
       "lake_dir": "watch-lhende-lakes",
       "lakes": [
         {
@@ -94,20 +94,34 @@
         },
         {
           "id": 7,
-          "lat": 28.30118,
-          "lon": 85.47668,
-          "max_ha": 0.72,
+          "lat": 28.30104,
+          "lon": 85.47653,
+          "max_ha": 0.76,
           "rows": [
             646,
-            654
+            657
           ],
           "cols": [
-            352,
+            349,
             367
           ]
         },
         {
           "id": 8,
+          "lat": 28.31258,
+          "lon": 85.4951,
+          "max_ha": 0.69,
+          "rows": [
+            519,
+            529
+          ],
+          "cols": [
+            532,
+            548
+          ]
+        },
+        {
+          "id": 9,
           "lat": 28.35041,
           "lon": 85.47837,
           "max_ha": 0.68,
@@ -118,20 +132,6 @@
           "cols": [
             371,
             381
-          ]
-        },
-        {
-          "id": 9,
-          "lat": 28.31258,
-          "lon": 85.4951,
-          "max_ha": 0.68,
-          "rows": [
-            519,
-            529
-          ],
-          "cols": [
-            532,
-            548
           ]
         },
         {
@@ -192,6 +192,20 @@
         },
         {
           "id": 14,
+          "lat": 28.31312,
+          "lon": 85.48735,
+          "max_ha": 0.32,
+          "rows": [
+            512,
+            524
+          ],
+          "cols": [
+            460,
+            468
+          ]
+        },
+        {
+          "id": 15,
           "lat": 28.3124,
           "lon": 85.47531,
           "max_ha": 0.31,
@@ -206,16 +220,16 @@
         }
       ],
       "damage": {
-        "before": "2026-11-30",
-        "after": "2026-12-30",
-        "area_km2": 0.0,
-        "hidden_pct": 28.2,
+        "before": "2026-12-10",
+        "after": "2027-01-01",
+        "area_km2": 1.868,
+        "hidden_pct": 15.1,
         "confirmed_on": [
-          "2026-12-20",
-          "2026-12-30"
+          "2026-12-30",
+          "2027-01-01"
         ]
       },
-      "damage_dir": "watch-lhende-damage-2026-12-30",
+      "damage_dir": "watch-lhende-damage-2027-01-01",
       "ok": true
     },
     {
@@ -381,22 +395,22 @@
         {
           "id": 12,
           "lat": 27.84279,
-          "lon": 86.6194,
-          "max_ha": 1.46,
+          "lon": 86.61945,
+          "max_ha": 1.59,
           "rows": [
             955,
             974
           ],
           "cols": [
             671,
-            695
+            696
           ]
         },
         {
           "id": 13,
           "lat": 27.90468,
           "lon": 86.6671,
-          "max_ha": 1.41,
+          "max_ha": 1.5,
           "rows": [
             273,
             287
@@ -408,6 +422,20 @@
         },
         {
           "id": 14,
+          "lat": 27.85061,
+          "lon": 86.66411,
+          "max_ha": 1.4,
+          "rows": [
+            868,
+            888
+          ],
+          "cols": [
+            1115,
+            1131
+          ]
+        },
+        {
+          "id": 15,
           "lat": 27.89103,
           "lon": 86.57571,
           "max_ha": 1.36,
@@ -421,7 +449,7 @@
           ]
         },
         {
-          "id": 15,
+          "id": 16,
           "lat": 27.83678,
           "lon": 86.56179,
           "max_ha": 1.24,
@@ -435,24 +463,10 @@
           ]
         },
         {
-          "id": 16,
-          "lat": 27.85052,
-          "lon": 86.66411,
-          "max_ha": 1.21,
-          "rows": [
-            870,
-            888
-          ],
-          "cols": [
-            1115,
-            1131
-          ]
-        },
-        {
           "id": 17,
           "lat": 27.9083,
           "lon": 86.61361,
-          "max_ha": 1.1,
+          "max_ha": 1.18,
           "rows": [
             232,
             248
@@ -506,11 +520,11 @@
         },
         {
           "id": 21,
-          "lat": 27.91101,
+          "lat": 27.9111,
           "lon": 86.55691,
-          "max_ha": 0.44,
+          "max_ha": 0.48,
           "rows": [
-            208,
+            206,
             212
           ],
           "cols": [
@@ -582,20 +596,45 @@
       "name": "Trishuli / Bhote Koshi (Rasuwa)",
       "damage": {
         "before": "2026-12-02",
-        "after": "2026-12-25",
+        "after": "2027-01-01",
         "area_km2": 0.0,
-        "hidden_pct": 28.6,
+        "hidden_pct": 18.0,
         "confirmed_on": [
-          "2026-12-22",
-          "2026-12-25"
+          "2026-12-25",
+          "2027-01-01"
         ]
       },
-      "damage_dir": "watch-trishuli-damage-2026-12-25",
+      "damage_dir": "watch-trishuli-damage-2027-01-01",
       "ok": true
     }
   ],
-  "new": [],
+  "new": [
+    {
+      "area": "lhende",
+      "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+      "level": "WATCH",
+      "kind": "damage",
+      "date": "2027-01-01",
+      "lat": 28.33,
+      "lon": 85.485,
+      "reason": "1.868 km2 of green ground turned bare since 2026-12-10, seen on both 2026-12-30 and 2027-01-01 (15.1% hidden)",
+      "key": "lhende|damage|2027-01-01|28.330,85.485",
+      "first_reported": "2027-01-01"
+    }
+  ],
   "current": [
+    {
+      "area": "lhende",
+      "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+      "level": "WATCH",
+      "kind": "damage",
+      "date": "2027-01-01",
+      "lat": 28.33,
+      "lon": 85.485,
+      "reason": "1.868 km2 of green ground turned bare since 2026-12-10, seen on both 2026-12-30 and 2027-01-01 (15.1% hidden)",
+      "key": "lhende|damage|2027-01-01|28.330,85.485",
+      "first_reported": "2027-01-01"
+    },
     {
       "area": "thame-lakes",
       "name": "Lakes above Thame",

@@ -103,5 +103,24 @@
   "areas_checked": 3,
   "errors": 0,
   "new": []
+ },
+ {
+  "run_date": "2027-01-01",
+  "areas_checked": 3,
+  "errors": 0,
+  "new": [
+   {
+    "area": "lhende",
+    "name": "Lhende Khola above Rasuwagadhi (2026 barrier lake)",
+    "level": "WATCH",
+    "kind": "damage",
+    "date": "2027-01-01",
+    "lat": 28.33,
+    "lon": 85.485,
+    "reason": "1.868 km2 of green ground turned bare since 2026-12-10, seen on both 2026-12-30 and 2027-01-01 (15.1% hidden)",
+    "key": "lhende|damage|2027-01-01|28.330,85.485",
+    "first_reported": "2027-01-01"
+   }
+  ]
  }
 ]
